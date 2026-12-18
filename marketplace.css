@@ -1,0 +1,24 @@
+:root{--ab-gold:#c7a15a;--ab-wine:#75173f;--ab-rose:#f9e4ec}
+html body #abCleanHeader #brandLogo{width:68px!important;height:68px!important;object-fit:contain!important;border-radius:10px!important;flex-shrink:0}
+html body #abCleanHeader .abBrandText h1{letter-spacing:.01em!important}
+html body #abHomeWelcome{display:grid!important;grid-template-columns:minmax(0,1.4fr) minmax(150px,.66fr)!important;background:linear-gradient(115deg,#fce4ef,#fff8f0 58%,#f7d7e6)!important;border:1px solid #dbb978!important;padding:clamp(22px,4vw,56px)!important;gap:24px!important;align-items:center!important;margin:12px auto 22px!important;max-width:none!important}
+html body #abHomeWelcome h1{font-size:clamp(34px,5.8vw,66px)!important;max-width:15ch!important;line-height:1.02!important;color:var(--ab-wine)!important}
+html body #abHomeWelcome .abHeroVisual{display:flex;justify-content:center;align-items:center;min-width:0}
+html body #abHomeWelcome .abHeroVisual img{width:100%!important;max-width:280px!important;height:auto!important;max-height:none!important;object-fit:contain!important;border-radius:20px!important;box-shadow:0 14px 35px #72143d1c;border:1px solid #c7a15a}
+html body #abHomeWelcome .abHomeServices{grid-column:1/-1;display:flex!important;flex-wrap:wrap!important;gap:8px!important}
+html body #abHomeWelcome .abHomeServices>*{flex:1 1 145px!important;text-align:center!important;min-height:44px!important}
+html body #abCartCheckout{border:1px solid #dfb974;border-radius:16px;padding:16px;background:#fff8ee;margin:10px 0}
+html body #abCartCheckout h3{margin:0 0 8px;color:var(--ab-wine)}
+html body #abMarketplaceDialog{width:min(560px,calc(100vw - 24px));max-height:90dvh;overflow:auto;border:1px solid #c7a15a;border-radius:18px;padding:20px;color:#38232b;background:#fff;box-shadow:0 20px 60px #2e102a40}
+#abMarketplaceDialog::backdrop{background:#30101d80}
+#abMarketplaceDialog label{display:grid;gap:4px;margin:10px 0}
+#abMarketplaceDialog input,#abMarketplaceDialog select,#abMarketplaceDialog textarea{width:100%;padding:10px;font:inherit}
+#abMarketplaceDialog button{margin:4px 4px 4px 0}
+#abMarketplaceDialog .abDialogHead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#abMarketplaceDialog .abDialogHead h2{margin:0;color:var(--ab-wine)}
+#abMarketplaceDialog .abSaved{border:1px solid #e9cbd7;border-radius:12px;padding:12px;margin:10px 0}
+#abMarketplaceDialog .abSaved label{display:flex;align-items:center;gap:10px}
+#abMarketplaceDialog input[type=radio]{width:auto;flex:none}
+#abMarketplaceDialog .abStatus{overflow-wrap:anywhere;color:var(--ab-wine)}
+#abLiveOrders article{overflow-wrap:anywhere}
+@media(max-width:600px){html body #abCleanHeader #brandLogo{width:54px!important;height:54px!important}html body #abHomeWelcome{grid-template-columns:1fr!important;padding:22px!important}html body #abHomeWelcome .abHeroVisual img{max-width:190px!important}html body #abHomeWelcome .abHomeServices{grid-column:1!important}html body #abHomeWelcome h1{font-size:40px!important}}

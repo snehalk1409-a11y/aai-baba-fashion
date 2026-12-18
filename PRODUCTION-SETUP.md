@@ -1,7 +1,12 @@
-# Production setup (not deployed)
-1. Create a Firebase project, enable email/password Authentication, Firestore and Storage. Deploy the included rules after testing with the emulator. Set admin custom claims only from a trusted server.
-2. Register a web app and authorize the GitHub Pages domain. Replace demo authentication only after real authentication is tested.
-3. Upload owned product photos and create product records with active, name, pricePaise, stock and image URLs. Never trust prices or stock supplied by browsers.
-4. Activate a Razorpay merchant account. A trusted backend must create payment orders, verify signatures and webhooks, and reserve/release inventory transactionally with idempotency. Never put secret keys in this repository.
-5. Connect Shiprocket from the backend after merchant activation. Store shipment identifiers and verified status updates in customer-owned order records.
-6. Keep checkout disabled until payment, inventory, order ownership, refunds, delivery and security tests pass.
+# Aai Baba Fashion — deployment and fulfilment
+- Site: GitHub Pages, static HTML/JS with Supabase Auth and REST.
+- Existing Supabase project: aai-baba-fashion. Migration 002_order_requests.sql records the tested live order-request schema; do not re-apply it to an already migrated database.
+- Customer: sign up and verify email, sign in, save address, add approved in-stock products, submit order request, see status or cancel a pending request. No card, UPI, or payment credentials are accepted.
+- Seller: sign in with a verified customer account, submit business registration, await approval, submit actual product photos and data, see own order-item summaries. Shipping, settlement and returns remain manual.
+- Admin: authorize only an existing verified founder account with app_metadata.shop_role = admin using trusted admin access. Founder email: aaibabafashion@gmail.com. Never use editable user metadata for authorization or expose service keys.
+- Admin reviews sellers and product listings, updates stock, approves or rejects products, and updates order status after confirming fulfilment. Existing product photographs and approved listings are required before accepting requests.
+- Orders store server prices, reserve stock atomically, prevent repeated submission with request IDs, and restore stock on cancellation. Customer address ownership and order visibility are enforced with RLS. No online checkout payment or courier tracking is connected.
+- Before accepting firm commercial orders, confirm shipping charges and payment, cancellation and return policy with store owner; configure payment and courier providers only after explicit approval and testing.
+- The existing general styling AI worker remains connected; catalog recommendations are deterministic, use approved in-stock inventory and cost no additional API fees. No generative model is claimed for local product suggestions.
+- PWA manifest and service worker are provided. Install prompts depend on the browser and HTTPS. Only public assets are cached; account and order records are not cached.
+- Never enter real customer details in test fixtures. Test SQL was rolled back on live database; production catalogue has no approved listings at the time of this release.
