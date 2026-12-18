@@ -1,6 +1,6 @@
 # Aai Baba Fashion — deployment and fulfilment
 - Site: GitHub Pages, static HTML/JS with Supabase Auth and REST.
-- Existing Supabase project: aai-baba-fashion. Migration 002_order_requests.sql records the tested live order-request schema; do not re-apply it to an already migrated database.
+- Existing Supabase project: aai-baba-fashion. Migrations 002_order_requests.sql and 003_admin_listing_edits.sql record the tested live order-request schema; do not re-apply it to an already migrated database.
 - Customer: sign up and verify email, sign in, save address, add approved in-stock products, submit order request, see status or cancel a pending request. No card, UPI, or payment credentials are accepted.
 - Seller: sign in with a verified customer account, submit business registration, await approval, submit actual product photos and data, see own order-item summaries. Shipping, settlement and returns remain manual.
 - Admin: authorize only an existing verified founder account with app_metadata.shop_role = admin using trusted admin access. Founder email: aaibabafashion@gmail.com. Never use editable user metadata for authorization or expose service keys.
