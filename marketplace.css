@@ -22,3 +22,19 @@ html body #abMarketplaceDialog{width:min(560px,calc(100vw - 24px));max-height:90
 #abMarketplaceDialog .abStatus{overflow-wrap:anywhere;color:var(--ab-wine)}
 #abLiveOrders article{overflow-wrap:anywhere}
 @media(max-width:600px){html body #abCleanHeader #brandLogo{width:54px!important;height:54px!important}html body #abHomeWelcome{grid-template-columns:1fr!important;padding:22px!important}html body #abHomeWelcome .abHeroVisual img{max-width:190px!important}html body #abHomeWelcome .abHomeServices{grid-column:1!important}html body #abHomeWelcome h1{font-size:40px!important}}
+/* Keep search controls compact on larger screens and use explicit mobile rows. */
+html body #abCleanHeader .abSearchBar{display:grid!important;grid-template-columns:minmax(0,1fr) 98px 142px 46px auto!important;gap:10px!important;align-items:center!important}
+html body #abCleanHeader .abSearchBar>#q,html body #abCleanHeader .abSearchBar>button{width:100%!important;max-width:100%!important;margin:0!important;min-height:44px!important;height:44px!important;font-size:13px!important}
+html body #abCleanHeader .abSearchBar>#q{grid-column:auto!important;flex-basis:auto!important}
+html body #abCleanHeader .abSearchBar>#abAudience{justify-self:end;max-width:100%!important}
+html body #abCleanHeader .abSearchBar>#mic{background:#fff3f8!important;border:1px solid #e7c3d2!important;border-radius:10px!important}
+@media(max-width:1000px){
+html body #abCleanHeader .abSearchBar{grid-template-columns:minmax(0,1fr) 92px 126px 46px!important}
+html body #abCleanHeader .abSearchBar>#abAudience{grid-column:1/-1;justify-self:center}
+}
+@media(max-width:600px){
+html body #abCleanHeader .abSearchBar{grid-template-columns:1fr 1fr 50px!important;gap:6px!important}
+html body #abCleanHeader .abSearchBar>#q{grid-column:1/-1!important}
+html body #abCleanHeader .abSearchBar>#abAudience{grid-column:1/-1;justify-self:center}
+html body #abCleanHeader .abSearchBar>button{min-height:42px!important;height:42px!important;font-size:12px!important}
+}
