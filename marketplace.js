@@ -66,7 +66,7 @@
     for(const [key,label,type,autocomplete,max] of addrFields) {
       const l=el('label',label), input=el('input',undefined,{name:key,type,autocomplete,maxlength:String(max),required:''});
       input.value=current?.[key]||'';
-      if(key==='mobile') input.pattern='[0-9]{10}';
+      if(key==='mobile') {input.pattern='[6-9][0-9]{9}';input.inputMode='numeric';input.title='Enter a 10-digit Indian mobile number starting with 6–9';}
       if(key==='pin_code') {input.pattern='[1-9][0-9]{5}';input.inputMode='numeric';}
       if(key==='street') input.minLength=5;
       l.append(input);form.append(l);
@@ -76,6 +76,12 @@
     form.onsubmit=async e=>{
       e.preventDefault();const generation=sequence;const user=account.user();if(!user)return;
       const body=Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,String(v).trim()]));
+      for(const [key,label] of addrFields){
+        if(!body[key] || (key==='street' && body[key].length<5)){
+          feedback.textContent=key==='street'?'Enter at least 5 characters for the street address.':'Please enter '+label.toLowerCase()+'.';
+          form.elements.namedItem(key).focus();return;
+        }
+      }
       submit.disabled=true; feedback.textContent='Saving address…';
       try {
         const rows=await request('customer_addresses'+(current?'?id=eq.'+encodeURIComponent(current.id):''),current?'PATCH':'POST',body,'return=representation');
@@ -88,6 +94,8 @@
   }
   async function openAddress(purpose='address',selected=null) {
     if(!requireLogin())return;
+    const owner=account.user().id;
+    let reviewed;
     const gen=begin(purpose==='checkout'?'Checkout • Order request':'My saved addresses');
     feedback.textContent='Loading your addresses…';
     try {
@@ -100,6 +108,7 @@
         if(!items.length||items.some(x=>x.quantity>x.stock||x.quantity>20||x.unit_price_paise<=0)||items.length>30) {
           area.append(el('p','No eligible items or invalid quantities in cart. Return to cart and adjust.')); return;
         }
+        reviewed=JSON.stringify(items);
         area.append(el('p','Merchandise subtotal: '+money(items.reduce((n,x)=>n+x.quantity*x.unit_price_paise,0))));
         for(const item of items) area.append(el('p',item.name+' × '+item.quantity));
         area.append(el('p','Submit an order request. Stock will be reserved; payment and delivery charges are not collected online. Store support will confirm fulfilment.'));
@@ -127,22 +136,29 @@
       area.append(radioGroup);
       area.append(button('+ Add address',()=>{begin('Add delivery address');area.append(buildAddressForm(null,a=>openAddress(purpose,a.id)));}));
       if(purpose==='checkout'&&rows.length){
-        const label=el('label'), accept=el('input',undefined,{type:'checkbox',id:'abRequestAccept'});label.append(accept,el('span','I understand that this is a pending order request, not a paid or confirmed purchase.'));accept.style.width='auto';label.style.display='flex';label.style.alignItems='center';area.append(label);
+        const label=el('label'), accept=el('input',undefined,{type:'checkbox',id:'abRequestAccept'});label.append(accept,el('span','I understand that this is a pending order request, not a paid or confirmed purchase.'));accept.style.cssText='width:22px;height:22px;flex:0 0 22px;cursor:pointer';label.style.display='flex';label.style.alignItems='center';area.append(label);
         const submit=button('Submit order request',async()=>{
           if(checkoutBusy)return;
           const addr=radioGroup.querySelector('input:checked')?.value;
           if(!addr||!accept.checked){feedback.textContent='Select an address and acknowledge the order request terms.';return;}
-          const items=cartLines().map(({product_id,quantity})=>({product_id,quantity}));
+          const lines=cartLines();
+          if(!still(gen)||account.user()?.id!==owner)return;
+          if(JSON.stringify(lines)!==reviewed){
+            feedback.textContent='Your cart changed. Close checkout and review your cart before requesting the order.';
+            submit.disabled=true;return;
+          }
+          const items=lines.map(({product_id,quantity})=>({product_id,quantity}));
           const current=account.user();if(!current||!items.length)return;
           const signature=JSON.stringify([current.id,addr,items]);if(signature!==cartSignature){checkoutId=crypto.randomUUID();cartSignature=signature;}
           checkoutBusy=true;submit.disabled=true;feedback.textContent='Submitting securely…';
           try {
             const id=await request('rpc/request_order','POST',{p_request:checkoutId,p_address:addr,p_items:items});
             if(typeof id!=='string'||!id)throw Error('Order confirmation incomplete. Retry with the same cart to recover the request.');
-            for(const x of items){const p=data.find(d=>d.id===x.product_id);if(p){p.stock=Math.max(0,p.stock-x.quantity);p.pending=p.stock<=0;}delete cart[x.product_id];}
+            if(account.user()?.id!==owner)return;
+            for(const x of items){const p=data.find(d=>d.id===x.product_id);if(p){p.stock=Math.max(0,p.stock-x.quantity);p.pending=p.stock<=0;}if(cart[x.product_id]>x.quantity)cart[x.product_id]-=x.quantity;else delete cart[x.product_id];}
             render();cartSignature='';checkoutId=null;
-            if(dialog.open)dialog.close(); await showOrders();
-          }catch(e){feedback.textContent=e.message;submit.disabled=false;}
+            if(still(gen)){dialog.close(); await showOrders();}
+          }catch(e){if(still(gen))feedback.textContent=e.message;submit.disabled=false;}
           finally{checkoutBusy=false;}
         });area.append(submit);
       }
