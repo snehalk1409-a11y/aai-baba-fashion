@@ -321,4 +321,11 @@ html body #abCleanHeader .abSearchBar>#abAudience{grid-column:1/-1;justify-self:
 html body #abCleanHeader .abSearchBar>button{min-height:42px!important;height:42px!important;font-size:12px!important}
 }
 
-</style><script src="./marketplace.js"></script></html>
+</style><style id="ab-temporary-hide-product-card-photos">
+/* Temporarily hide catalogue product photos and photo-angle controls only. Keep branding images untouched. */
+html body #products article > .art,
+html body #products article > .abProductViews {
+  display: none !important;
+}
+</style>
+<script src="./marketplace.js"></script></html>
