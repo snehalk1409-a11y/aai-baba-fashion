@@ -1,4 +1,4 @@
-const CACHE='aai-fashion-v6';
+const CACHE='aai-fashion-v7';
 const SHELL=['./logo-hd.jpg','./icon-192.png','./icon-512.png','./marketplace.js','./manifest.webmanifest'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{const cache=await caches.open(CACHE);await Promise.allSettled(SHELL.map(path=>cache.add(path)));await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('aai-fashion-')&&k!==CACHE)await caches.delete(k);await self.clients.claim()})()));
