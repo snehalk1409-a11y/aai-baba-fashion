@@ -218,10 +218,10 @@
   // Existing remote assistant remains available for general styling questions. Catalogue
   // suggestions are free, local, deterministic and never label samples as purchasable.
   const oldGuide=window.abShoppingGuide;
-  window.abShoppingGuide=(message)=>{
-    const answer=oldGuide?.(message); if(answer)return answer;
+  window.abShoppingGuide=(message,fallback=false)=>{
+    const answer=oldGuide?.(message,fallback); if(answer)return answer;
     const query=message.toLowerCase().replace(/[०-९]/g,x=>String('०१२३४५६७८९'.indexOf(x)));
-    if(!/recommend|suggest|under|below|budget|show|find|साडी|साड़ी|ज्वेलरी|सुझाव|शिफारस/.test(query))return null;
+    if(!/recommend|suggest|under|below|budget|show|find|साडी|साड़ी|ज्वेलरी|सुझाव|शिफारस/.test(query))return fallback?'Ask about sarees, jewellery, budgets, styling, seller registration or order steps.':null;
     const max=query.match(/(?:under|below|budget|₹|च्या आत|पर्यंत)\s*(\d+[\d,]*)|([\d,]+)\s*(?:रुपये|पर्यंत|के अंदर)/);
     const cap=max?Number((max[1]||max[2]).replace(/,/g,'')):Infinity;
     const cat=/saree|साडी|साड़ी/.test(query)?'Sarees':/jewel|necklace|jhumka|ज्वेलरी|दागिने/.test(query)?'Jewellery':null;
